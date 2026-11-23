@@ -81,7 +81,7 @@ def _fourth_order_suzuki_trotter_error_coefficient(U: float, tau: float, L: int)
 
 def second_order_error_coefficient_alt(U: float, tau: float, L: int) -> float:
     # From: https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.195105
-    return L*L * (4.4142 * tau**3 + 8.0889 * tau**2 * U + 1.3062 * tau* U**2)
+    return L*L * (4.4142 * tau**3 + 8.0889 * tau**2 * U + 1.3062 * tau* U**2)/6
 
 def second_order_error_coefficient(U: float, tau: float, L: int) -> float:
     G_red, G_blue, G = plaquette_decomposition_graphs(L)
