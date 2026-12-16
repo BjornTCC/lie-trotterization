@@ -33,13 +33,13 @@ def augmented_coefficients(sites: np.ndarray, interaction: callable, U: float, u
 
     I = _compute_moment(interaction_vals, 1)
 
-    W5 = N * (1.65 * I * U**4 + 3.65 * I**2 * U**3 + (3.6 + 0.38)*I**3 * U**2 + 0.58 * I**4 * U)
-    W7 = N * (2.72 * I**2 * U**5 + 3.56 * I**3 * U**4 + 2.038 * I**4 * U**3)
-    W9 = N * (4.84 * I**3 * U**6 + 2.46 * I**4 * U**5)
+    W5 = N * (1.645 * I * U**4 + (4.089 - 4/9) * I**2 * U**3 + (4.356 - 4/9)*I**3 * U**2 + 0.578 * I**4 * U)
+    W7 = N * (2.7 * I**2 * U**5 + (4.15 - 0.593) * I**3 * U**4 + 2.038 * I**4 * U**3)
+    W9 = N * (4.84 * I**3 * U**6 + 2.42 * I**4 * U**5)
 
     if unitary_decomp:
         I2 = _compute_moment(interaction_vals, 2)
         I3 = _compute_moment(interaction_vals, 3)
         W5 += N*(2*I**2 * U**3 + 2*I**3 * U**2 + 2 * I2 * U**3 + I3* U**2 + 3 * I * I2 * U**2)*2/9
-        W7 += U**4 * N * ((0.593 * 0.593) * I**3 + 0.149 * I3 + 0.445 * I * I2)
+        W7 += U**4 * N * (0.593 * I**3 + 0.149 * I3 + 0.445 * I * I2)
     return {5: W5, 7: W7, 9: W9}
